@@ -89,9 +89,9 @@ def html_for(prefix: str) -> str:
     )
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#dfe1dc"><title>The Elbow — Chapter 23</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<meta name="theme-color" content="#dfe1dc"><title>The Elbow — Chapter 23</title><style>{CSS}</style></head>
 <body><aside class="page-nav" aria-label="投影片快速導覽"><button id="fullscreen-toggle" class="fullscreen-toggle" type="button" aria-label="全螢幕" aria-pressed="false" title="全螢幕"><span class="fullscreen-icon" aria-hidden="true">⛶</span><span class="control-label">全螢幕</span></button><nav class="page-links" aria-label="快速跳頁">{links}</nav></aside>
-<main class="document" aria-label="Elbow classroom presentation">{figures}</main></body></html>
+<main class="document" aria-label="Elbow classroom presentation">{figures}</main><script>{SCRIPT}</script></body></html>
 '''
 
 
