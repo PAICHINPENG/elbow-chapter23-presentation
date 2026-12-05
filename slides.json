@@ -12,7 +12,7 @@
     ]
   },
   {
-    "title": "Two paths to elbow injury",
+    "title": "Two injury paths（兩種受傷途徑）",
     "section": "textbook",
     "image": "slide-02.png",
     "lines": [
@@ -22,7 +22,7 @@
       "UCL（尺側副韌帶） and nearby",
       "muscle and nerve tissues may suffer.",
       "02 Fall on an outstretched hand",
-      "手掌撐地跌倒 may force",
+      "A fall（跌倒時以手撐地） may force",
       "hyperextension（過度伸展）.",
       "Sprain（扭傷）, fracture（骨折）",
       "or dislocation（脫臼） may result.",
@@ -30,7 +30,7 @@
     ]
   },
   {
-    "title": "Anatomy that matters",
+    "title": "Elbow anatomy（手肘解剖）",
     "section": "textbook",
     "image": "slide-03.png",
     "lines": [
@@ -47,12 +47,12 @@
     ]
   },
   {
-    "title": "A focused elbow assessment",
+    "title": "Elbow assessment（手肘評估）",
     "section": "textbook",
     "image": "slide-04.png",
     "lines": [
       "1 History（病史）",
-      "Mechanism（機轉）, pain site（痛點）, prior injury（舊傷）",
+      "Mechanism（機轉）, pain site（疼痛部位）, prior injury（舊傷）",
       "2 Observation（視診）",
       "Swelling, carrying angle（提攜角）, motion",
       "3 Palpation（觸診）",
@@ -63,7 +63,7 @@
     ]
   },
   {
-    "title": "When to stop the exam",
+    "title": "When to stop the exam（何時停止檢查）",
     "section": "textbook",
     "image": "slide-05.png",
     "lines": [
@@ -76,13 +76,13 @@
     ]
   },
   {
-    "title": "Special tests are clues",
+    "title": "Special tests（特殊檢查）",
     "section": "textbook",
     "image": "slide-06.png",
     "lines": [
       "TEST",
       "STRUCTURE / FINDING",
-      "Tinel sign（廷內氏徵象）",
+      "Tinel sign（提內爾氏徵象）",
       "Ulnar nerve（尺神經） tingling",
       "Valgus stress（外翻壓力）",
       "Medial ligament（內側韌帶） gap",
@@ -94,7 +94,7 @@
     ]
   },
   {
-    "title": "The injury spectrum",
+    "title": "Elbow injury spectrum（手肘傷害類型）",
     "section": "textbook",
     "image": "slide-07.png",
     "lines": [
@@ -113,7 +113,7 @@
     ]
   },
   {
-    "title": "Lateral vs medial elbow pain",
+    "title": "Lateral vs medial pain（外側與內側疼痛）",
     "section": "textbook",
     "image": "slide-08.png",
     "lines": [
@@ -122,14 +122,14 @@
       "Load: wrist extension（腕伸）",
       "Clue: resisted extension（抗阻伸展） hurts",
       "Medial: golfer's elbow",
-      "高爾夫球肘 / 投手肘",
+      "高爾夫球肘／投手肘",
       "Pain: medial epicondyle（內側上髁）",
       "Clue: resisted flexion（抗阻屈曲） hurts",
       "Early care: modify load, control symptoms, then restore motion and strength."
     ]
   },
   {
-    "title": "Young throwers need special protection",
+    "title": "Protect young throwers（保護年輕投擲選手）",
     "section": "textbook",
     "image": "slide-09.png",
     "lines": [
@@ -163,7 +163,7 @@
     ]
   },
   {
-    "title": "Rehabilitation（復健） follows healing",
+    "title": "Rehabilitation by healing stage（依癒合階段復健）",
     "section": "textbook",
     "image": "slide-11.png",
     "lines": [
@@ -183,7 +183,7 @@
     ]
   },
   {
-    "title": "Return to sport is criteria based",
+    "title": "Criteria for return to sport（重返運動標準）",
     "section": "textbook",
     "image": "slide-12.png",
     "lines": [
@@ -192,12 +192,12 @@
       "No pain or swelling in daily and training tasks",
       "Stable joint; normal neurovascular（神經血管） findings",
       "Graded sport drills（漸進式專項訓練） completed",
-      "Medical clearance（醫療許可） when required",
+      "Medical clearance（醫療評估通過） when required",
       "The source cites ≥90% preinjury strength before functional progression."
     ]
   },
   {
-    "title": "Chapter 23 review",
+    "title": "Chapter 23 review（第 23 章重點回顧）",
     "section": "textbook",
     "image": "slide-13.png",
     "lines": [
@@ -222,7 +222,7 @@
       "Flexion（屈曲） or pressure can provoke it",
       "Symptoms（症狀）",
       "Ring + little fingers（無名指與小指）",
-      "Tingling（刺麻） or numbness（麻木）",
+      "Tingling（麻刺感） or numbness（麻木）",
       "Weak grip needs assessment",
       "Avoid leaning on the elbow; change position and limit prolonged flexion."
     ]
@@ -245,3 +245,4 @@
     ]
   }
 ]
+
