@@ -12,6 +12,8 @@ Run `python -m http.server 8000` in this directory, then open `http://localhost:
 
 In repository Settings → Pages, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
 
+https://paichinpeng.github.io/elbow-chapter23-presentation/
+
 ## Source notes
 
 - Main material: the user's supplied *Sports Health* textbook, Chapter 23, “The Elbow.”
