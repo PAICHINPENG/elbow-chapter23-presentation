@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-html{scroll-behavior:auto}
+html{scroll-behavior:auto;--nav-width:76px}
 body{margin:0;background:#dfe1dc;font-family:Arial,'Microsoft JhengHei',sans-serif}
 a:focus-visible,button:focus-visible{outline:3px solid #9b6d72;outline-offset:2px}
 .page-nav{position:fixed;left:0;top:0;bottom:0;z-index:5;width:76px;padding:12px 9px;display:flex;flex-direction:column;align-items:stretch;gap:10px;background:#f8f8f5;border-right:1px solid #c7ccc7;box-shadow:2px 0 12px #26352d12}
@@ -13,10 +13,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #9b6d72;outline-offset:2p
 .document{width:min(1280px,calc(100% - 112px));margin:22px auto 44px;position:relative;left:38px;display:grid;gap:24px}
 .page{margin:0;background:#f4f0e9;box-shadow:0 6px 24px #26352d30}
 .page img{display:block;width:100%;height:auto;aspect-ratio:16/9}
-@media(max-width:700px){.page-nav{width:54px;padding:6px 5px;gap:5px}.fullscreen-toggle{min-height:38px}.control-label{display:none}.page-links a{min-height:32px;font-size:12px}.document{width:calc(100% - 64px);left:27px;margin:6px auto 24px;gap:10px}}
-:fullscreen body{background:#202622}
-:fullscreen .document{width:min(1600px,calc(100% - 94px));margin:0 auto;left:38px;gap:4px}
-:fullscreen .page{box-shadow:none}
-:fullscreen .page img{max-height:100vh;object-fit:contain}
+@media(max-width:700px){html{--nav-width:54px}.page-nav{width:54px;padding:6px 5px;gap:5px}.fullscreen-toggle{min-height:38px}.control-label{display:none}.page-links a{min-height:32px;font-size:12px}.document{width:calc(100% - 64px);left:27px;margin:6px auto 24px;gap:10px}}
+:fullscreen,html.reading-mode{scroll-snap-type:y proximity}
+:fullscreen body,html.reading-mode body{background:#202622}
+:fullscreen .document,html.reading-mode .document{width:calc(100% - var(--nav-width));max-width:1600px;margin:0 auto;left:calc(var(--nav-width)/2);gap:0}
+:fullscreen .page,html.reading-mode .page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;box-shadow:none;background:#202622;scroll-snap-align:start}
+:fullscreen .page img,html.reading-mode .page img{width:100%;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
 @media print{@page{size:landscape;margin:0}body{background:white}.page-nav{display:none}.document{width:100%;margin:0;left:0;display:block}.page{box-shadow:none;break-after:page;page-break-after:always}.page img{width:100%;height:100vh;object-fit:contain}}
 

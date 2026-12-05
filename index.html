@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#dfe1dc"><title>The Elbow — Chapter 23</title><style>*{box-sizing:border-box}
-html{scroll-behavior:auto}
+html{scroll-behavior:auto;--nav-width:76px}
 body{margin:0;background:#dfe1dc;font-family:Arial,'Microsoft JhengHei',sans-serif}
 a:focus-visible,button:focus-visible{outline:3px solid #9b6d72;outline-offset:2px}
 .page-nav{position:fixed;left:0;top:0;bottom:0;z-index:5;width:76px;padding:12px 9px;display:flex;flex-direction:column;align-items:stretch;gap:10px;background:#f8f8f5;border-right:1px solid #c7ccc7;box-shadow:2px 0 12px #26352d12}
@@ -15,11 +15,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #9b6d72;outline-offset:2p
 .document{width:min(1280px,calc(100% - 112px));margin:22px auto 44px;position:relative;left:38px;display:grid;gap:24px}
 .page{margin:0;background:#f4f0e9;box-shadow:0 6px 24px #26352d30}
 .page img{display:block;width:100%;height:auto;aspect-ratio:16/9}
-@media(max-width:700px){.page-nav{width:54px;padding:6px 5px;gap:5px}.fullscreen-toggle{min-height:38px}.control-label{display:none}.page-links a{min-height:32px;font-size:12px}.document{width:calc(100% - 64px);left:27px;margin:6px auto 24px;gap:10px}}
-:fullscreen body{background:#202622}
-:fullscreen .document{width:min(1600px,calc(100% - 94px));margin:0 auto;left:38px;gap:4px}
-:fullscreen .page{box-shadow:none}
-:fullscreen .page img{max-height:100vh;object-fit:contain}
+@media(max-width:700px){html{--nav-width:54px}.page-nav{width:54px;padding:6px 5px;gap:5px}.fullscreen-toggle{min-height:38px}.control-label{display:none}.page-links a{min-height:32px;font-size:12px}.document{width:calc(100% - 64px);left:27px;margin:6px auto 24px;gap:10px}}
+:fullscreen,html.reading-mode{scroll-snap-type:y proximity}
+:fullscreen body,html.reading-mode body{background:#202622}
+:fullscreen .document,html.reading-mode .document{width:calc(100% - var(--nav-width));max-width:1600px;margin:0 auto;left:calc(var(--nav-width)/2);gap:0}
+:fullscreen .page,html.reading-mode .page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;box-shadow:none;background:#202622;scroll-snap-align:start}
+:fullscreen .page img,html.reading-mode .page img{width:100%;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
 @media print{@page{size:landscape;margin:0}body{background:white}.page-nav{display:none}.document{width:100%;margin:0;left:0;display:block}.page{box-shadow:none;break-after:page;page-break-after:always}.page img{width:100%;height:100vh;object-fit:contain}}
 </style></head>
 <body><aside class="page-nav" aria-label="投影片快速導覽"><button id="fullscreen-toggle" class="fullscreen-toggle" type="button" aria-label="全螢幕" aria-pressed="false" title="全螢幕"><span class="fullscreen-icon" aria-hidden="true">⛶</span><span class="control-label">全螢幕</span></button><nav class="page-links" aria-label="快速跳頁"><a href="#slide-01" title="The Elbow（手肘）" aria-label="第 1 頁：The Elbow（手肘）">01</a>
@@ -54,24 +55,45 @@ a:focus-visible,button:focus-visible{outline:3px solid #9b6d72;outline-offset:2p
 <figure class="page" id="slide-15"><img src="slide-15.png?v=bilingual-titles-20261205" alt="Slide 15 of 15: Tommy John surgery（湯米・約翰手術）" width="1280" height="720" loading="lazy"></figure></main><script>const button = document.getElementById('fullscreen-toggle');
 const links = [...document.querySelectorAll('.page-links a')];
 const slides = [...document.querySelectorAll('.page')];
+const root = document.documentElement;
 function updateFullscreen() {
-  const active = Boolean(document.fullscreenElement);
+  const native = Boolean(document.fullscreenElement);
+  const reading = root.classList.contains('reading-mode');
+  const active = native || reading;
   button.setAttribute('aria-pressed', String(active));
-  button.setAttribute('aria-label', active ? '退出全螢幕' : '全螢幕');
-  button.title = active ? '退出全螢幕' : '全螢幕';
+  button.setAttribute('aria-label', active ? (reading ? '退出滿版閱讀' : '退出全螢幕') : '全螢幕');
+  button.title = active ? (reading ? '退出滿版閱讀' : '退出全螢幕') : '全螢幕';
   button.querySelector('.control-label').textContent = active ? '退出' : '全螢幕';
+  button.querySelector('.fullscreen-icon').textContent = active ? '×' : '⛶';
 }
 button.addEventListener('click', async () => {
+  if (root.classList.contains('reading-mode')) {
+    root.classList.remove('reading-mode');
+    updateFullscreen();
+    return;
+  }
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
+    else if (typeof root.requestFullscreen === 'function' && document.fullscreenEnabled !== false) {
+      await root.requestFullscreen();
+    } else {
+      root.classList.add('reading-mode');
+      updateFullscreen();
+    }
   } catch (error) {
-    button.title = '此瀏覽器無法進入全螢幕';
+    root.classList.add('reading-mode');
+    updateFullscreen();
   }
 });
 document.addEventListener('fullscreenchange', updateFullscreen);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && root.classList.contains('reading-mode')) {
+    root.classList.remove('reading-mode');
+    updateFullscreen();
+  }
+});
 function updateCurrent() {
-  const target = window.innerHeight * .38;
+  const target = (window.visualViewport?.height || window.innerHeight) * .38;
   let current = 0;
   for (let i = 0; i < slides.length; i++) {
     const rect = slides[i].getBoundingClientRect();
